@@ -1,0 +1,82 @@
+# Upstream Server - BKK Midtier - Cache
+upstream upper.backend {
+    hash $uri consistent;
+    server 110.49.0.156;
+    server 110.49.0.157;
+    server 110.49.0.158;
+    server 110.49.0.159;
+    server 110.49.0.160;
+    server 110.49.0.161;
+    keepalive 8;
+}
+
+upstream upper.ztebackend_origin {
+    hash $uri consistent;
+    server mrs1.ovp.ais.th:443;
+    server mrs2.ovp.ais.th:443;
+    server mrs3.ovp.ais.th:443;
+    keepalive 8;
+}
+
+upstream upper.ztebackend_thumbs {
+    hash $uri consistent;
+    server thumbnail.ovp.ais.th:6430;
+    keepalive 8;
+}
+
+# Upstream Server - Local Midtier - Load Balancer - HTTPS
+upstream local.midtier.https {
+    hash $uri consistent;
+    server 58.64.56.174:8438;
+    server 58.64.56.175:8438;
+    server 58.64.56.176:8438;
+    server 58.64.56.177:8438;
+    server 58.64.56.178:8438;
+    server 58.64.56.179:8438;
+    server 58.64.56.180:8438;
+    server 58.64.56.181:8438;
+    server 58.64.56.182:8438;
+    server 58.64.56.183:8438;
+    server 49.231.35.232:8438;
+    server 49.231.35.233:8438;
+    server 49.231.35.234:8438;
+    server 49.231.35.235:8438;
+    keepalive 8;
+}
+
+# Upstream Server - Local Midtier - Load Balancer - HTTP
+upstream local.midtier {
+    hash $uri consistent;
+    server 58.64.56.174:8008;
+    server 58.64.56.175:8008;
+    server 58.64.56.176:8008;
+    server 58.64.56.177:8008;
+    server 58.64.56.178:8008;
+    server 58.64.56.179:8008;
+    server 58.64.56.180:8008;
+    server 58.64.56.181:8008;
+    server 58.64.56.182:8008;
+    server 58.64.56.183:8008;
+    server 49.231.35.232:8008;
+    server 49.231.35.233:8008;
+    server 49.231.35.234:8008;
+    server 49.231.35.235:8008;
+    keepalive 8;
+}
+
+# Upstream Server - Anevia
+upstream anevia.backend {
+    server 110.49.0.181;
+    server 110.49.0.182;
+    server 110.49.0.180;
+    server 119.31.109.44;
+    server 119.31.109.45;
+    server 119.31.109.46;
+    server 119.31.112.11 backup;
+    server 119.31.112.12 backup;
+    server 119.31.112.7 backup;
+    server 119.31.114.54 backup;
+    server 119.31.114.55 backup;
+    server 119.31.114.56 backup;
+    keepalive 8;
+}

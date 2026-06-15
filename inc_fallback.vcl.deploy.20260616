@@ -1,0 +1,409 @@
+import dynamic;
+
+probe ok {
+    .url = "/redfoxtestdownload.ts";
+    .timeout = 1s;
+    .interval = 10s;
+    .window = 1;
+    .threshold = 1;
+}
+
+probe alive {
+    .url = "/api/servicestatus/1";
+    .timeout = 1s;
+    .interval = 10s;
+    .window = 1;
+    .threshold = 1;
+}
+
+backend ANEVIA_TLS1 {
+    .host = "110.49.0.181";
+    .port = "80";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = alive;
+}
+backend ANEVIA_TLS2 {
+    .host = "110.49.0.182";
+    .port = "80";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = alive;
+}
+backend ANEVIA_TLS3 {
+    .host = "110.49.0.180";
+    .port = "80";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = alive;
+}
+backend ANEVIA_TLS4 {
+    .host = "119.31.109.44";
+    .port = "80";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = alive;
+}
+backend ANEVIA_TLS5 {
+    .host = "119.31.109.45";
+    .port = "80";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = alive;
+}
+backend ANEVIA_TLS6 {
+    .host = "119.31.109.46";
+    .port = "80";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = alive;
+}
+backend ANEVIA_SILA1 {
+    .host = "119.31.112.11";
+    .port = "80";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = alive;
+}
+backend ANEVIA_SILA2 {
+    .host = "119.31.112.12";
+    .port = "80";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = alive;
+}
+backend ANEVIA_SILA3 {
+    .host = "119.31.112.7";
+    .port = "80";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = alive;
+}
+backend ANEVIA_SILA4 {
+    .host = "119.31.114.54";
+    .port = "80";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = alive;
+}
+backend ANEVIA_SILA5 {
+    .host = "119.31.114.55";
+    .port = "80";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = alive;
+}
+backend ANEVIA_SILA6 {
+    .host = "119.31.114.56";
+    .port = "80";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = alive;
+}
+backend PVNCDNMIDA901 {
+    .host = "58.64.56.174";
+    .port = "9900";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = ok;
+}
+
+backend PVNCDNMIDA902 {
+    .host = "58.64.56.175";
+    .port = "9900";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = ok;
+}
+
+backend PVNCDNMIDA903 {
+    .host = "58.64.56.176";
+    .port = "9900";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = ok;
+}
+
+backend PVNCDNMIDA904 {
+    .host = "58.64.56.177";
+    .port = "9900";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = ok;
+}
+
+backend PVNCDNMIDA905 {
+    .host = "58.64.56.178";
+    .port = "9900";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = ok;
+}
+
+backend PVNCDNMIDA906 {
+    .host = "58.64.56.179";
+    .port = "9900";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = ok;
+}
+
+backend PVNCDNMIDA907 {
+    .host = "58.64.56.180";
+    .port = "9900";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = ok;
+}
+
+backend PVNCDNMIDA908 {
+    .host = "58.64.56.181";
+    .port = "9900";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = ok;
+}
+
+backend PVNCDNMIDA909 {
+    .host = "58.64.56.182";
+    .port = "9900";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = ok;
+}
+
+backend PVNCDNMIDA910 {
+    .host = "58.64.56.183";
+    .port = "9900";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = ok;
+}
+
+backend PVNCDNMIDA911 {
+    .host = "49.231.35.232";
+    .port = "9900";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = ok;
+}
+
+backend PVNCDNMIDA912 {
+    .host = "49.231.35.233";
+    .port = "9900";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = ok;
+}
+
+backend PVNCDNMIDA913 {
+    .host = "49.231.35.234";
+    .port = "9900";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = ok;
+}
+
+backend PVNCDNMIDA914 {
+    .host = "49.231.35.235";
+    .port = "9900";
+    .max_connections = 300;
+    .connect_timeout = 1s;       # How long to wait for a backend connection?
+    .first_byte_timeout = 3s;    # How long to wait before we receive a first byte from our backend?
+    .between_bytes_timeout = 5s; # How long to wait between bytes received from our backend?
+    .probe = ok;
+}
+
+sub vcl_init {
+    
+    # GeoIP2
+    new country = geoip2.geoip2("/etc/maxmind/GeoLite2-Country.mmdb");
+    new anonymous = geoip2.geoip2("/etc/maxmind/GeoIP2-Anonymous-IP.mmdb");
+
+    # Local Cluster
+    new cluster = directors.shard();
+        cluster.add_backend(PVNCDNMIDA901);
+        cluster.add_backend(PVNCDNMIDA902);
+        cluster.add_backend(PVNCDNMIDA903);
+        cluster.add_backend(PVNCDNMIDA904);
+        cluster.add_backend(PVNCDNMIDA905);
+        cluster.add_backend(PVNCDNMIDA906);
+        cluster.add_backend(PVNCDNMIDA907);
+        cluster.add_backend(PVNCDNMIDA908);
+        cluster.add_backend(PVNCDNMIDA909);
+        cluster.add_backend(PVNCDNMIDA910);
+        cluster.add_backend(PVNCDNMIDA911);
+        cluster.add_backend(PVNCDNMIDA912);
+        cluster.add_backend(PVNCDNMIDA913);
+        cluster.add_backend(PVNCDNMIDA914);
+        cluster.set_rampup(std.duration("1s", 1s));
+    cluster.reconfigure();
+
+            # Anevia
+        new anevia_tls = directors.round_robin();
+        anevia_tls.add_backend(ANEVIA_TLS1);
+        anevia_tls.add_backend(ANEVIA_TLS2);
+        anevia_tls.add_backend(ANEVIA_TLS3);
+        anevia_tls.add_backend(ANEVIA_TLS4);
+        anevia_tls.add_backend(ANEVIA_TLS5);
+        anevia_tls.add_backend(ANEVIA_TLS6);
+
+        new anevia_sila = directors.round_robin();
+        anevia_sila.add_backend(ANEVIA_SILA1);
+        anevia_sila.add_backend(ANEVIA_SILA2);
+        anevia_sila.add_backend(ANEVIA_SILA3);
+        anevia_sila.add_backend(ANEVIA_SILA4);
+        anevia_sila.add_backend(ANEVIA_SILA5);
+        anevia_sila.add_backend(ANEVIA_SILA6);
+
+        new anevia = directors.fallback();
+        anevia.add_backend(anevia_tls.backend());
+        anevia.add_backend(anevia_sila.backend());
+
+         new cf_origin = dynamic.director(
+        port = "80",
+        ttl = 60s
+    );
+
+}
+
+sub vcl_backend_fetch {
+
+    # Add X-RedFox-Via Header
+    std.log("retries:" + bereq.retries);
+    if (bereq.http.X-RedFox-Via) {
+        std.log("bereq.http.X-RedFox-Via:" + bereq.http.X-RedFox-Via);
+    }
+    std.log("server.hostname:" +  server.hostname);
+    if (bereq.retries == 0) {
+        if (bereq.http.X-RedFox-Via) {
+            set bereq.http.X-RedFox-Via = bereq.http.X-RedFox-Via + "," + server.hostname;
+        } else {
+            set bereq.http.X-RedFox-Via = server.hostname;
+        }
+
+    }
+
+    # Change backend before retry
+    if (bereq.retries > 0) {
+        if (bereq.http.X-Midtier) {
+            if (bereq.url ~ "^/out") {
+                set bereq.http.Host = "live-sport-a.monomax.me";
+                set bereq.backend =  cf_origin.backend("live-sport-a.monomax.me");
+            }
+            else
+            {
+                                    if (bereq.http.X-Midtier-ID == "1") {
+                            if (bereq.retries > 3) {
+                                set bereq.backend = anevia.backend();
+                            } else if (bereq.retries > 2) {
+                                set bereq.backend = anevia_tls.backend();                   
+                            } else if (bereq.retries > 0) {
+                                set bereq.backend = anevia_sila.backend(); 
+                            }
+                    } else {
+                            set bereq.backend = anevia.backend();
+                    }
+
+                            }
+        } else {
+             if (bereq.url ~ "^/out") {
+                
+                set bereq.http.Host = "live-sport-a.monomax.me";
+                set bereq.backend =  cf_origin.backend("live-sport-a.monomax.me");
+            }
+            else 
+            {
+                if (bereq.url ~ "^\/live\/") {
+
+                                            if (bereq.retries > 3) {
+                            set bereq.backend = anevia.backend();
+                        } else if (bereq.retries > 2) {
+                            set bereq.backend = anevia_tls.backend();                   
+                        } else if (bereq.retries > 0) {
+                            set bereq.backend = anevia_sila.backend(); 
+                        }
+                                    
+                } else {
+                    set bereq.backend = cluster.backend(by=URL,alt=bereq.retries,healthy=ALL);
+                    set bereq.http.X-ClusterBE = bereq.backend;
+
+                    if (server.hostname == bereq.http.X-ClusterBE || std.strstr(bereq.http.X-RedFox-Via, bereq.http.X-ClusterBE)) {
+                        
+                        #set bereq.backend = midtier.backend(by=URL,alt=0,healthy=ALL);
+                        set bereq.backend = anevia.backend();
+                        set bereq.http.X-Midtier = 1;
+                    }
+
+                    unset bereq.http.X-ClusterBE;
+                }
+            }
+        }
+    }
+}
+
+sub vcl_synth {
+    std.log("reason:" + resp.reason);
+    if (resp.status == 777) {
+                
+            if (std.healthy(ANEVIA_TLS1) || std.healthy(ANEVIA_TLS2) || std.healthy(ANEVIA_TLS3) || std.healthy(ANEVIA_TLS4) || std.healthy(ANEVIA_TLS5) || std.healthy(ANEVIA_TLS6) || std.healthy(ANEVIA_SILA1) || std.healthy(ANEVIA_SILA2) || std.healthy(ANEVIA_SILA3) || std.healthy(ANEVIA_SILA4) || std.healthy(ANEVIA_SILA5) || std.healthy(ANEVIA_SILA6)) {
+                set resp.status = 200;
+                set resp.reason = "Healthy";
+            } else {
+                set resp.status = 503;
+                set resp.reason = "No backend available";
+            }
+            }
+    return (deliver);
+}
+
